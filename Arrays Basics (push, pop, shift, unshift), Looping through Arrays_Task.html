@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <title>Styled Shopping Cart</title>
+    <!--Use push, pop, shift, unshift on an array. 
+       Print all elements of an array using for loop. -->
+ 
+    <style>
+      body {
+        font-family: Arial;
+        text-align: center;
+        background-color: #f4f6f8;
+      }
+
+      h2 {
+        color: #333;
+      }
+
+      /* Box for array display */
+      #arrayDisplay {
+        background: #e3f2fd;
+        padding: 15px;
+        margin: 20px auto;
+        width: 60%;
+        border-radius: 10px;
+        font-size: 18px;
+        font-weight: bold;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      }
+
+      /* Box for output message */
+      #output {
+        background: #fff3e0;
+        padding: 15px;
+        margin: 10px auto;
+        width: 60%;
+        border-radius: 10px;
+        font-size: 16px;
+        color: #d84315;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      }
+
+      /* Buttons */
+      button {
+        padding: 10px 15px;
+        margin: 8px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 14px;
+        transition: 0.3s;
+      }
+
+      button:hover {
+        transform: scale(1.05);
+      }
+
+      .push {
+        background-color: #ee0eba;
+        color: white;
+      }
+      .pop {
+        background-color: #f44336;
+        color: white;
+      }
+      .shift {
+        background-color: #ff9800;
+        color: white;
+      }
+      .unshift {
+        background-color: #2196f3;
+        color: white;
+      }
+    </style>
+  </head>
+
+  <body>
+    <h2>🛒 Shopping Cart</h2>
+
+    <div id="arrayDisplay"></div>
+    <div id="output"></div>
+
+    <button class="push" onclick="addProductEnd()">Push (Add Laptop)</button>
+    <button class="pop" onclick="removeLastProduct()">Pop</button>
+    <button class="shift" onclick="removeFirstProduct()">Shift</button>
+    <button class="unshift" onclick="addProductStart()">Unshift (Add Headphones)</button>
+
+    <script>
+      let products = ["Mobile", "Keyboard", "Mouse"];
+
+      // Display using for loop
+      function updateDisplay() {
+        let result = "Cart Items: ";
+
+        for (let i = 0; i < products.length; i++) {
+          result += products[i] + " | ";
+        }
+
+        document.getElementById("arrayDisplay").innerText = result;
+      }
+
+      //push
+      function addProductEnd() {
+        products.push("Laptop");
+        document.getElementById("output").innerText = "push(): Added Laptop";
+        updateDisplay();
+      }
+
+      //pop
+      function removeLastProduct() {
+        let removed = products.pop();
+        document.getElementById("output").innerText =
+          "pop(): Removed " + removed;
+        updateDisplay();
+      }
+
+      //shift
+      function removeFirstProduct() {
+        let removed = products.shift();
+        document.getElementById("output").innerText =
+          "shift(): Removed " + removed;
+        updateDisplay();
+      }
+
+      //unshift
+      function addProductStart() {
+        products.unshift("Headphones");
+        document.getElementById("output").innerText =
+          "unshift(): Added Headphones";
+        updateDisplay();
+      }
+
+      updateDisplay();
+    </script>
+  </body>
+</html>
